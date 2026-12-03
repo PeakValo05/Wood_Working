@@ -53,60 +53,176 @@ body {
 }
 
 .btn {
-    padding: 15px 40px;
-    font-size: 1.1rem;
+    min-height: 52px;
+    padding: 13px 32px;
+    font-size: 1rem;
     text-decoration: none;
-    border: none;
-    cursor: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="%23d4a574" stroke="%232b1810" stroke-width="2"/></svg>') 12 12, auto;
-    transition: all 0.3s ease;
-    font-weight: bold;
-    border-radius: 5px;
-    position: relative;
-}
-
-.btn::before {
-    content: '';
-    position: absolute;
-    top: 50%;
-    left: 50%;
-    width: 0;
-    height: 0;
-    border-radius: 50%;
-    background: rgba(212, 165, 116, 0.3);
-    transform: translate(-50%, -50%);
-    transition: width 0.6s ease, height 0.6s ease;
+    border: 2px solid transparent;
+    transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
+    font-weight: 600;
+    letter-spacing: 0.2px;
+    border-radius: 10px;
+    box-shadow: 0 6px 16px rgba(43, 24, 16, 0.12);
 }
 
 .btn:hover {
-    transform: scale(1.05);
-}
-
-.btn:hover::before {
-    width: 300px;
-    height: 300px;
+    transform: translateY(-2px);
 }
 
 .btn-primary {
     background-color: #d4a574;
     color: #2b1810;
+    border-color: #d4a574;
 }
 
 .btn-primary:hover {
     background-color: #e8c5a0;
-    transform: translateY(-3px);
-    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
+    border-color: #e8c5a0;
+    color: #2b1810;
+    box-shadow: 0 10px 22px rgba(43, 24, 16, 0.22);
 }
 
 .btn-secondary {
     background-color: transparent;
     color: #fff;
-    border: 2px solid #d4a574;
+    border-color: #d4a574;
+    box-shadow: none;
+}
+
+.btn-tertiary {
+    background-color: #d4a574;
+    color: #2b1810;
+    border-color: #d4a574;
+}
+
+.btn-tertiary:hover {
+    background-color: #c99a63;
+    border-color: #c99a63;
+    color: #2b1810;
+    box-shadow: 0 8px 18px rgba(43, 24, 16, 0.16);
 }
 
 .btn-secondary:hover {
     background-color: #d4a574;
     color: #2b1810;
-    transform: translateY(-3px);
+    border-color: #d4a574;
+    box-shadow: 0 8px 18px rgba(43, 24, 16, 0.16);
+}
+
+.hero-scroll-arrow {
+    position: absolute;
+    bottom: 30px;
+    left: 50%;
+    z-index: 3;
+    width: 52px;
+    height: 52px;
+    border: 2px solid #d4a574;
+    border-radius: 50%;
+    transform: translateX(-50%);
+    transition: background-color 0.3s ease, transform 0.3s ease;
+    animation: arrowBounce 2s ease-in-out infinite;
+}
+
+.hero-scroll-arrow span {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 16px;
+    height: 16px;
+    border-right: 3px solid #fff;
+    border-bottom: 3px solid #fff;
+    transform: translate(-50%, -65%) rotate(45deg);
+}
+
+.hero-scroll-arrow:hover {
+    background-color: rgba(212, 165, 116, 0.35);
+}
+.card{
+    position: relative;
+    overflow: hidden;
+}
+.card:hover .image-text {
+    opacity: 1;
+}
+.image-text{
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    color: white;
+    font-size: 30px;
+    text-align: center;
+    opacity: 0;
+    transition: 0.3s ease;
+    text-decoration: none;
+    font-weight: 600;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.6);
+}
+.card:hover .image-text{
+    opacity: 1;
+}
+
+.card-img-top {
+    width: 100%;
+    height: 250px;
+    object-fit: cover;
+    transition: all 0.3s ease;
+    cursor: pointer;
+}
+.card-img-top:hover {
+    transform: scale(1.05);
+    
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
+    transition: transform 0.3s ease;
+}
+
+#contact form {
+    max-width: 640px;
+    margin: 0 auto;
+}
+
+#contact .form-label {
+    margin-bottom: 8px;
+    color: #4b3525;
+    font-weight: 600;
+    letter-spacing: 0.2px;
+}
+
+#contact .form-control {
+    width: 100%;
+    min-height: 52px;
+    padding: 13px 16px;
+    background: #fffaf5;
+    border: 1px solid #d8c7b6;
+    border-radius: 10px;
+    color: #2b1810;
+    box-shadow: 0 3px 10px rgba(43, 24, 16, 0.06);
+    transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+}
+
+#contact textarea.form-control {
+    min-height: 150px;
+    resize: vertical;
+}
+
+#contact .form-control:hover {
+    border-color: #c49a69;
+}
+
+#contact .form-control:focus {
+    background: #fff;
+    border-color: #d4a574;
+    box-shadow: 0 0 0 4px rgba(212, 165, 116, 0.22), 0 8px 18px rgba(43, 24, 16, 0.08);
+    outline: none;
+}
+
+@keyframes arrowBounce {
+    0%, 100% {
+        transform: translate(-50%, 0);
+    }
+    50% {
+        transform: translate(-50%, 10px);
+    }
 }
 
 @keyframes fadeInUp {
