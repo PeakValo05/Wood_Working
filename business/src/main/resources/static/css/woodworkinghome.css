@@ -5,8 +5,13 @@
 }
 
 body {
-    font-family: 'Georgia', serif;
+    font-family: 'DM Sans', sans-serif;
     line-height: 1.6;
+}
+
+h1,
+h2 {
+    font-family: 'DM Serif Display', Georgia, serif;
 }
 
 .hero {

@@ -1,0 +1,77 @@
+.quote-progress {
+    padding: 9px 16px;
+    background-color: #fbfaf9;
+    border-bottom: 1px solid #e8e4e0;
+}
+
+.quote-progress__steps {
+    display: flex;
+    align-items: center;
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 0;
+    list-style: none;
+}
+
+.quote-progress__step {
+    display: flex;
+    flex: 1 1 0;
+    align-items: center;
+    min-width: 0;
+    gap: 5px;
+    color: #77716d;
+    font-size: 10px;
+    line-height: 1.2;
+    white-space: nowrap;
+}
+
+.quote-progress__step:not(:last-child)::after {
+    flex: 1;
+    height: 1px;
+    min-width: 8px;
+    margin: 0 8px;
+    background-color: #d8d2cd;
+    content: "";
+}
+
+.quote-progress__number {
+    display: inline-flex;
+    flex: 0 0 20px;
+    align-items: center;
+    justify-content: center;
+    width: 30px;
+    height: 20px;
+    border-radius: 50%;
+    background-color: #e6e2df;
+    color: #625b56;
+    font-size: 9px;
+    font-weight: 600;
+}
+
+.quote-progress__step.is-current {
+    color: #30241d;
+    font-weight: 600;
+}
+
+.quote-progress__step.is-current .quote-progress__number {
+    background-color: #603b22;
+    color: #fff;
+}
+
+@media (max-width: 420px) {
+    .quote-progress {
+        padding-right: 10px;
+        padding-left: 10px;
+    }
+
+    .quote-progress__step {
+        gap: 4px;
+        font-size: 9px;
+    }
+
+    .quote-progress__step:not(:last-child)::after {
+        min-width: 4px;
+        margin-right: 5px;
+        margin-left: 5px;
+    }
+}
