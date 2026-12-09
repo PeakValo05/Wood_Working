@@ -35,7 +35,7 @@
             </li>
             <li class="quote-progress__step">
                 <span class="quote-progress__number">2</span>
-                <span class="quote-progress__label">Customize</span>
+                <span class="quote-progress__label">Shape</span>
             </li>
             <li class="quote-progress__step">
                 <span class="quote-progress__number">3</span>
@@ -43,20 +43,23 @@
             </li>
             <li class="quote-progress__step">
                 <span class="quote-progress__number">4</span>
-                <span class="quote-progress__label">Request a Quote</span>
+                <span class="quote-progress__label">Confirm</span>
             </li>
         </ol>
     </section>
 
     <main class="quote-layout">
         <section class="quote-panel material-panel" aria-labelledby="material-heading">
+           
+            <!-- Step 1 MATERIAL SELECTION -->
+        <div id="step1">
             <p class="section-eyebrow">Step 01 / 04</p>
             <h1 id="material-heading">Choose a Table Material</h1>
             <p class="section-description">Start with a material and style for your table.</p>
 
             <form th:action="@{/customtables}" method="post" class="material-grid">
                 <div th:each="tableStyle : ${tableStyles}" class="material-option">
-                    <input class="material-option__input" type="radio" name="tableStyle" th:id="'tableStyle' + ${tableStyle.id}" th:value="${tableStyle.id}">
+                    <input class="material-option__input" type="radio" name="tableStyle" th:id="'tableStyle' + ${tableStyle.id}" th:value="${tableStyle.id}" required>
                     <label class="material-option__label" th:for="'tableStyle' + ${tableStyle.id}">
                         <img th:src="${tableStyle.image}" th:alt="${tableStyle.name}" class="table-style-image" width="200" height="150">
                         <span class="material-option__content">
@@ -66,9 +69,72 @@
                     </label>
                 </div>
             </form>
-            <button type="submit" class="next-button">Next <span aria-hidden="true">&rarr;</span></button>
+
+            <!-- Error message for table shape selection -->
+            <p id="table-shape-error" class="text-danger d-none" role="alert" aria-live="polite">
+                Please select a table shape.
+            </p>
+
+            <button type="button" class="next-button" onclick="nextStep()">Next <span aria-hidden="true">&rarr;</span></button>
+        </div> <!-- End of Step 1 MATERIAL SELECTION -->
+
+        <!-- Step 2 TABLE SHAPE SELECTION -->
+        <div id="step2" class="d-none">
+            <p class="section-eyebrow">Step 02 / 04</p>
+            <h1 id="customize-heading">Customize the shape of your table</h1>
+            <p class="section-description">Choose the materials, dimensions, and finishes for your table.</p>
+            <form th:action="@{/customtables}" method="post" class="customize-grid">
+                <!-- Customize options will go here -->
+            </form>
+   
+            <button type="submit" class="next-button" onclick="nextStep()">Next <span aria-hidden="true">&rarr;</span></button>
+        </div> <!-- End of Step 2 CUSTOMIZE -->
+
+        <!-- Step 3 TABLE REVIEW SECTION -->
+        <div id="step3" class="d-none">
+            <p class="section-eyebrow">Step 03 / 04</p>
+            <h1 id="review-heading">Review Your Table</h1>
+            <p class="section-description">Check all the details of your custom table before requesting a quote.</p>
+            <form th:action="@{/customtables}" method="post" class="review-grid">
+                <!-- Review options will go here -->
+            </form>
+            <button type="submit" class="next-button" onclick="nextStep()">Next <span aria-hidden="true">&rarr;</span></button>
+        </div> <!-- End of Step 3 REVIEW -->
+
+        <!-- Step 4 CONFIRMATION -->
+        <div id="step4" class="d-none">
+            <p class="section-eyebrow">Step 04 / 04</p>
+            <h1 id="confirmation-heading">Confirmation</h1>
+            <p class="section-description">Your custom table request has been submitted successfully.</p>
+
+        <div class="confirmation-button d-flex justify-content-between">
+            <button type="button" class="next-button" onclick="window.location.href='/'">CONFIRM <span aria-hidden="true">&rarr;</span></button>
+        </div>
+
+        </div> <!-- End of Step 4 CONFIRMATION -->
+    
         </section>
 
+        
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+     
         <aside class="quote-panel customize-panel">
             <p class="section-eyebrow">Coming up next</p>
             <h2>Customize</h2>
@@ -76,6 +142,7 @@
         </aside>
     </main>
 
+    <script src="/js/form-control.js"></script>
 
 </body>
 </html>
